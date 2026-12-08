@@ -1,0 +1,32 @@
+
+from flask import Flask, send_from_directory
+from flask_sqlalchemy import SQLAlchemy
+from pathlib import Path
+
+db = SQLAlchemy()
+
+CLIENT_DIR = Path(__file__).resolve().parent.parent / "client"
+
+
+def create_app():
+    app = Flask(
+        __name__,
+        static_folder=str(CLIENT_DIR),
+        static_url_path=""
+    )
+
+    app.config.from_object("server.config.Config")
+
+    db.init_app(app)
+
+    from server.routes.auth import auth_bp
+    from server.routes.tasks import tasks_bp
+
+    app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    app.register_blueprint(tasks_bp, url_prefix="/api/tasks")
+
+    @app.route("/")
+    def index():
+        return send_from_directory(CLIENT_DIR, "index.html")
+
+    return app

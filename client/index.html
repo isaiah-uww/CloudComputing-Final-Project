@@ -85,10 +85,10 @@
             class="profile account-link"
             id="account-link"
             type="button"
-            aria-label="View account for Jamie Parker"
+            aria-label="View account"
           >
-            <span class="avatar" aria-hidden="true">J</span>
-            <span class="profile-name">Jamie Parker</span>
+            <span class="avatar" id="profile-avatar" aria-hidden="true">?</span>
+            <span class="profile-name" id="profile-name">Account</span>
             <span class="profile-plan">Free plan</span>
           </button>
         </div>
@@ -120,11 +120,12 @@
           </div>
         </header>
 
+        <div id="app-message" role="status" hidden style="margin: 12px 0; padding: 10px 14px; border-radius: 8px; background: #fff1e9; color: #8a3d1b; font-size: 13px;"></div>
         <div class="content">
           <section class="welcome-row">
             <div>
               <p class="today-date" id="today-date"></p>
-              <h1 id="page-title">Good morning, Jamie <span aria-hidden="true">👋</span></h1>
+              <h1 id="page-title">Good day <span aria-hidden="true">👋</span></h1>
               <p class="welcome-caption" id="page-caption">Here’s what’s on your plate today.</p>
             </div>
             <button class="primary-button" id="add-task-button">
@@ -135,7 +136,7 @@
           <section class="progress-card" aria-label="Daily progress">
             <span class="progress-icon" aria-hidden="true">✳</span>
             <div class="progress-copy">
-              <strong id="progress-message">You’re doing great, Jamie!</strong>
+              <strong id="progress-message">You’re doing great!</strong>
               <span id="progress-caption">0 of 0 tasks completed today</span>
             </div>
             <strong class="progress-percent" id="progress-percent">0%</strong>
@@ -171,21 +172,25 @@
 
           <section class="account-card" aria-label="Account information">
             <div class="account-identity">
-              <span class="avatar account-avatar" aria-hidden="true">J</span>
+              <span class="avatar account-avatar" id="account-avatar" aria-hidden="true">?</span>
               <div>
-                <h2>Jamie Parker</h2>
+                <h2 id="account-name">Account</h2>
                 <span>Free plan</span>
               </div>
             </div>
             <dl class="account-details">
-              <div><dt>Name</dt><dd>Jamie Parker</dd></div>
+              <div><dt>Name</dt><dd id="account-name-detail">—</dd></div>
+              <div><dt>Email</dt><dd id="account-email">—</dd></div>
               <div><dt>Workspace</dt><dd>My workspace</dd></div>
               <div><dt>Appearance</dt><dd id="account-theme">Daylight mode</dd></div>
               <div>
                 <dt>Your tasks</dt>
-                <dd><span id="account-task-count">0</span> saved in this browser</dd>
+                <dd><span id="account-task-count">0</span> saved to your account</dd>
               </div>
             </dl>
+            <div style="padding: 0 20px 18px;">
+              <button class="secondary-button" id="logout-button" type="button">Sign out</button>
+            </div>
           </section>
         </section>
 
@@ -195,6 +200,30 @@
         </footer>
       </main>
     </div>
+
+    <dialog class="task-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <form class="task-form" id="auth-form">
+        <div class="dialog-heading">
+          <div>
+            <span class="dialog-eyebrow">DAYLIGHT WORKSPACE</span>
+            <h2 id="auth-title">Welcome back</h2>
+          </div>
+        </div>
+        <label class="form-label" for="auth-username">Username</label>
+        <input class="form-control" id="auth-username" name="username" type="text" maxlength="20" autocomplete="username" required />
+        <div id="auth-email-field" hidden>
+          <label class="form-label" for="auth-email">Email</label>
+          <input class="form-control" id="auth-email" name="email" type="email" maxlength="100" autocomplete="email" />
+        </div>
+        <label class="form-label" for="auth-password">Password</label>
+        <input class="form-control" id="auth-password" name="password" type="password" minlength="8" autocomplete="current-password" required />
+        <p id="auth-error" role="alert" style="min-height: 18px; color: #b54735; font-size: 12px;"></p>
+        <div class="dialog-actions">
+          <span style="font-size: 12px; color: #898691;"><span id="auth-switch-text">New to Daylight?</span> <button id="auth-switch" type="button" style="border: 0; background: none; color: #7053c8; cursor: pointer; font: inherit; font-weight: 700;">Create an account</button></span>
+          <button class="primary-button" id="auth-submit" type="submit">Sign in</button>
+        </div>
+      </form>
+    </dialog>
 
     <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
       <form class="task-form" id="task-form">
