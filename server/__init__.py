@@ -19,8 +19,10 @@ def create_app():
     
     CORS(
         app,
-        origins=["https://staging.d35dpyoszc9nx3.amplifyapp.com"],
-        supports_credentials=True
+        resources={r"/api/*": {"origins": ["https://staging.d35dpyoszc9nx3.amplifyapp.com"]}},
+        supports_credentials=True,
+        allow_headers=["Content-Type", "Authorization"],
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
     )
     
     app.config.from_object("server.config.Config")
