@@ -57,7 +57,7 @@
 
 ## 7. Initial Deployment to AWS EC2
 
-- Created an EC2 instance running Amazon Linux 2023.
+- Created a c7i-flex.large EC2 instance running Amazon Linux 2023.
 - Installed Docker, Minikube, kubectl, and Git.
 - Cloned the public GitHub repository onto the EC2 instance.
 - Built the Flask Docker image on EC2.
