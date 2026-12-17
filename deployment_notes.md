@@ -220,6 +220,12 @@ The project uses several AWS and Kubernetes services working together:
 - **AWS Amplify:** Hosts the public frontend website.
 - **MySQL:** Stores user accounts and task information.
 
+## 14. Future Additions
+- load balancing
+- separate database from ec2 instance to dynamoDB / RDS
+- implement EKS (AWS kubernetes manager)
+- Additional backup databse
+
 ### Overall Application Architecture
 
 ```text
