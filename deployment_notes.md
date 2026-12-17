@@ -221,10 +221,11 @@ The project uses several AWS and Kubernetes services working together:
 - **MySQL:** Stores user accounts and task information.
 
 ## 14. Future Additions
-- load balancing
-- separate database from ec2 instance to dynamoDB / RDS
-- implement EKS (AWS kubernetes manager)
-- Additional backup databse
+- Load balancing
+- Separate database from ec2 instance to dynamoDB / RDS
+- Implement EKS (AWS kubernetes manager)
+- Additional backup database
+- Close access to EC2 server to only allow AWS services to directly connect. Only external access point being API gateway endpoints
 
 ### Overall Application Architecture
 
