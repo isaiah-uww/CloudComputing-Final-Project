@@ -254,3 +254,5 @@ The project uses several AWS and Kubernetes services working together:
 ### Final Deployment
 
 One EC2 instance running a Minikube Kubernetes cluster, three Flask application replicas, one MySQL replica in the original Kubernetes deployment, persistent database storage, Kubernetes Services, API Gateway, and an AWS Amplify-hosted frontend.
+
+[Live Website](https://staging.d35dpyoszc9nx3.amplifyapp.com/)
