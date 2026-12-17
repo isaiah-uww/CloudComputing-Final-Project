@@ -130,6 +130,8 @@ Instead of having the frontend send requests directly to the EC2 server, it send
 
 API Gateway forwards those requests to the Flask application on EC2 using HTTP proxy integrations.
 
+This allows a secure connection with HTTPS from AWS amplify to communicate with HTTP backend.
+
 Examples of API routes:
 
 | Frontend request | Flask endpoint |
