@@ -132,6 +132,7 @@ def create_task():
     }), 201
 
 
+
 # UPDATE TASK
 @tasks_bp.route("/<int:task_id>", methods=["PUT"])
 def update_task(task_id):
@@ -143,23 +144,42 @@ def update_task(task_id):
 
     data = request.get_json(silent=True) or {}
 
+    # Update task completion status
+    if "Complete" in data:
+
+        if not isinstance(data["Complete"], bool):
+            return jsonify({"error": "Invalid completion value"}), 400
+
+        task.task_complete = data["Complete"]
+
+        db.session.commit()
+
+        return jsonify({
+            "message": "Task completion updated successfully",
+            "task": serialize_task(task)
+        }), 200
+
+    # Get task information
     title = data.get("title", "").strip()
     description = data.get("description", "")
     due_date = data.get("date")
     priority = data.get("priority")
     category_name = data.get("category")
 
+    # Validate required fields
     if not title or not due_date:
         return jsonify({"error": "Task name and due date are required"}), 400
 
     if priority not in PRIORITIES:
         return jsonify({"error": "Invalid priority"}), 400
 
+    # Validate due date
     try:
         due_date = date.fromisoformat(due_date)
     except (ValueError, TypeError):
         return jsonify({"error": "Invalid due date"}), 400
 
+    # Find category
     category = Category.query.filter_by(
         category=category_name
     ).first()
@@ -167,6 +187,7 @@ def update_task(task_id):
     if not category:
         return jsonify({"error": "Invalid category"}), 400
 
+    # Update task information
     task.task = title
     task.task_details = description
     task.due_date = due_date
