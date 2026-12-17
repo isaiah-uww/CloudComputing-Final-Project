@@ -2,6 +2,8 @@
 from flask import Flask, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from pathlib import Path
+from flask_cors import CORS
+
 
 db = SQLAlchemy()
 
@@ -14,7 +16,13 @@ def create_app():
         static_folder=str(CLIENT_DIR),
         static_url_path=""
     )
-
+    
+    CORS(
+        app,
+        origins=["https://staging.d35dpyoszc9nx3.amplifyapp.com"],
+        supports_credentials=True
+    )
+    
     app.config.from_object("server.config.Config")
 
     db.init_app(app)
